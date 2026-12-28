@@ -1,0 +1,280 @@
+/* ===== GALLERY / WORK SECTION ===== */
+.gallery-section {
+  padding: 140px 0 100px;
+  overflow: hidden;
+}
+
+.gallery-label {
+  font-family: "Outfit", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 25px;
+}
+
+.gallery-heading {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin: 0 0 60px;
+}
+
+/* Carousel */
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  /* No horizontal padding — arrows sit ON TOP of the card edges */
+  box-sizing: border-box;
+}
+
+.carousel-track-container {
+  overflow: hidden;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.carousel-content {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-white);
+  height: 450px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.carousel-info {
+  /* Exactly half the card width — no max-width fighting flex */
+  flex: 0 0 50%;
+  width: 50%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.carousel-number h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: 48px;
+  font-weight: 200;
+  color: var(--color-accent);
+  margin: 0 0 20px;
+  line-height: 1;
+}
+
+.carousel-details {
+  width: 100%;
+}
+
+.carousel-details h4 {
+  font-family: "Outfit", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0 0 6px;
+}
+
+.carousel-category {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+  margin: 0 0 20px;
+}
+
+.carousel-description {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--color-text-light);
+  margin: 0;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.carousel-image-wrapper {
+  /* Takes the remaining 50% */
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.carousel-slide:hover .carousel-img {
+  transform: scale(1.03);
+}
+
+/* Arrows — sit outside the track container thanks to wrapper padding */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.carousel-arrow:hover {
+  background: var(--color-text);
+  color: var(--color-white);
+  border-color: var(--color-text);
+}
+
+.carousel-arrow-left {
+  left: 16px;
+}
+
+.carousel-arrow-right {
+  right: 16px;
+}
+
+/* Dots */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-border);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.carousel-dot-active {
+  background: var(--color-accent);
+  width: 30px;
+  border-radius: 5px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media screen and (max-width: 1024px) {
+  .carousel-wrapper {
+    padding: 0 20px;
+  }
+
+  .carousel-content {
+    height: auto;
+    min-height: 380px;
+  }
+
+  .carousel-info {
+    padding: 30px;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .carousel-arrow-left {
+    left: 12px;
+  }
+
+  .carousel-arrow-right {
+    right: 12px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .gallery-section {
+    padding: 80px 0 60px;
+  }
+
+  .gallery-heading {
+    margin-bottom: 40px;
+  }
+
+  /* Stack image on top, text below on mobile */
+  .carousel-content {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .carousel-info {
+    flex: unset;
+    width: 100%;
+    padding: 24px;
+    order: 2;
+  }
+
+  .carousel-image-wrapper {
+    flex: unset;
+    width: 100%;
+    height: 260px;
+    order: 1;
+  }
+
+  .carousel-number h3 {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .carousel-details h4 {
+    font-size: 20px;
+  }
+
+  .carousel-description {
+    font-size: 13px;
+  }
+
+  .carousel-arrow {
+    display: none;
+  }
+}

@@ -1,0 +1,156 @@
+/* ===== HERO / LANDING ===== */
+.landing-section {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 26, 0.45) 0%,
+    rgba(26, 26, 26, 0.55) 50%,
+    rgba(26, 26, 26, 0.75) 100%
+  );
+}
+
+.landing-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.hero-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(60px, 10vw, 140px);
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  line-height: 1.05;
+  color: #FFFFFF;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.hero-title-accent {
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  font-size: 0.55em;
+  opacity: 0.9;
+  display: block;
+  margin-top: 5px;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 1px;
+  background: var(--color-accent);
+  margin: 30px 0;
+  transform-origin: center;
+}
+
+.hero-subtitle {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(16px, 2.5vw, 24px);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.hero-tagline {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(13px, 1.5vw, 16px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 15px 0 0;
+  letter-spacing: 0.05em;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.scroll-indicator span {
+  font-family: "Outfit", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@media screen and (max-width: 900px) {
+  .landing-container {
+    padding: 0 20px;
+  }
+
+  .hero-divider {
+    width: 50px;
+    margin: 20px 0;
+  }
+
+  .scroll-indicator {
+    bottom: 25px;
+  }
+
+  .scroll-line {
+    height: 35px;
+  }
+}
